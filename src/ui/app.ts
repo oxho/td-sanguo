@@ -528,13 +528,16 @@ export function boot() {
 
     function syncAimBar() {
       const preview = wave.querySelector<HTMLElement>('.wave-preview');
+      const pacts = wave.querySelector<HTMLElement>('#pacts');
       let slot = wave.querySelector<HTMLElement>('#aim-slot');
       if (!aiming) {
         if (preview) preview.style.display = '';
+        if (pacts) pacts.style.display = '';
         slot?.remove();
         return;
       }
       if (preview) preview.style.display = 'none';
+      if (pacts) pacts.style.display = 'none';
       if (slot) return;
       slot = document.createElement('div');
       slot.id = 'aim-slot';
@@ -651,7 +654,7 @@ export function boot() {
         overlay.insertAdjacentHTML('beforeend', '');
         const tip = document.createElement('div');
         tip.className = 'guide-tip panel';
-        tip.innerHTML = `<strong>引导</strong><p class="small">${text}</p><button class="btn ink" id="skip-guide">跳过引导</button>`;
+        tip.innerHTML = `<div class="guide-copy"><strong>引导</strong><p>${text}</p></div><button class="btn ink" id="skip-guide">跳过引导</button>`;
         overlay.appendChild(tip);
         tip.querySelector('#skip-guide')?.addEventListener('click', () => {
           stepName = 'done';

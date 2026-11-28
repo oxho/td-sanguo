@@ -12,7 +12,7 @@
 - QA-004：出征按钮去掉写死的 80px，用 `--tap` 90px。
 - QA-005：倍速写在 `localStorage` 键 `td.settings.speed`。刷新保留。不进 MetaSave，不进导出串。1-1 第 1 波按钮仍禁用。
 - QA-006：只替换 `src/data/levels.json` 里的 1-2、1-3、1-4。`hp_mul` 分别是 1.1、1.25、1.25，波数仍是 8、8、10。1-1 和 1-5 没动。`docs/td-prd-v0.2-25d.md` 用 V0.2.2 原文覆盖。
-- `npm run build` 写 `dist/version.json`（当前是 `0.2.0-m5` 加 `git rev-parse --short HEAD`）。设置页关于栏读取它。
+- `npm run build` 写 `dist/version.json`（当前是 `0.2.0-m6` 加 `git rev-parse --short HEAD`）。设置页关于栏读取它。
 
 ## 怎么跑
 
@@ -131,6 +131,22 @@ npx serve dist
 ![远处箭](v02m5-390-arrow-far-zoom.png)
 
 ![城门和武将](v02m5-390-gate.png)
+
+## V0.2 M6
+
+- 瞄准时收起急行 / 增援 / 封谋。「点地图瞄准」用 26px 设计字，浅色 `#fff6df` 放在深色 `#1a120e` 上。备战期和交战期都完整显示。对比度 17.15:1。
+- 实际字号（getComputedStyle × 画面缩放）：360 为 13px，390 为 14.1px，412 为 14.9px，1280 为 16.3px，768 为 20.8px，WebKit 390 为 14.1px。都 ≥12。施放按钮高 45 / 48.8 / 51.5 / 56.3 / 72 px。9×16 格中心被挡住的是 0。
+- 引导条改到塔基上方的横条，深色底、26px 浅色字。「跳过引导」390 下是 75.3×48.8 px。五个视口加 WebKit，引导面板和按钮与 16 个塔基的交集面积都是 0。引导步骤和首局倒数没改。
+- 关卡数据仍是 v0.2.3。`dist/data/levels.json` SHA-256 仍是 `5d2fed6277b3ef2d29b46c7c5fcfd041a300c89e60ec6bb2fd1e06d5b88c442d`。
+- 第 15 行到底栏仍是 8.3 / 9 / 9.5 / 10.4 / 13.3 px。Playwright 原用例通过。
+
+![备战瞄准](v02m6-390-aim-prepare.png)
+
+![交战瞄准](v02m6-390-aim-battle.png)
+
+![提示放大](v02m6-390-aim-note-zoom.png)
+
+![引导](v02m6-390-guide.png)
 
 ## 已知问题
 

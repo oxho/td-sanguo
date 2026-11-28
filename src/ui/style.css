@@ -175,13 +175,22 @@ h1, h2, .gold {
   display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0;
   pointer-events: none;
 }
-.aim-note { margin: 0; flex: 1 1 auto; min-width: 0; font-size: 15px; line-height: 1.2; color: #2a1608; white-space: nowrap; overflow: hidden; }
+.aim-note {
+  margin: 0; flex: 0 0 auto; font-size: 26px; line-height: 1.2; white-space: nowrap;
+  color: #fff6df; background: #1a120e; padding: 4px 10px; border-radius: 8px;
+}
 .hud .aim-actions button { pointer-events: auto; }
 .hud .float-panel.panel { pointer-events: none; }
 .hud .float-panel button, .hud .float-panel .card { pointer-events: auto; }
-.guide-tip { position: absolute; left: 292px; right: 12px; top: 104px; z-index: 7; }
+.guide-tip {
+  position: absolute; left: 8px; right: 8px; top: 100px; z-index: 7;
+  display: flex; align-items: center; gap: 8px; padding: 6px 8px;
+  background: #1a120e; color: #fff6df;
+}
+.guide-copy { flex: 1 1 auto; min-width: 0; }
+.guide-tip strong, .guide-tip p { margin: 0; font-size: 26px; line-height: 1.25; color: #fff6df; }
 .hud .guide-tip.panel { pointer-events: none; }
-.hud .guide-tip button { pointer-events: auto; position: relative; z-index: 1; }
+.hud .guide-tip button { pointer-events: auto; position: relative; z-index: 1; font-size: 26px; background: #1a120e; color: #fff6df; white-space: nowrap; }
 .ring-btn {
   position: absolute; width: var(--tap); height: var(--tap); min-width: var(--tap); min-height: var(--tap);
   border-radius: 50%; margin: 0; padding: 4px; font-size: 14px; line-height: 1.15;
